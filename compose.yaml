@@ -1,0 +1,27 @@
+version: "3.8"
+
+networks:
+  default:
+
+volumes:
+  scheduler-logs:
+
+services:
+  scheduler:
+    image: scheduler:latest
+    container_name: scheduler
+    restart: unless-stopped
+    environment:
+      LOG_DIR: /app/logs
+      LOG_FORMAT: text
+      TZ: UTC
+    volumes:
+      - scheduler-logs:/app/logs
+    networks:
+      - default
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+        reservations:
+          memory: 32M

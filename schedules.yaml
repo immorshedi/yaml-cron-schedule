@@ -1,0 +1,5 @@
+jobs:
+  backup-db:
+    schedule: "0 2 * * *"
+    command: jobs/backup-db/run.sh
+    enabled: true
